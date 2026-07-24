@@ -1,0 +1,79 @@
+:root {
+  --bg: #07070c;
+  --card: #12121c;
+  --card-2: #161622;
+  --text: #f4f4f8;
+  --muted: #9aa0b4;
+  --line: #21222f;
+  --accent: #ff3b3b;
+  --accent-2: #ff7a18;
+  --grad: linear-gradient(135deg, #ff3b3b 0%, #ff7a18 100%);
+  --radius: 22px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: radial-gradient(900px 500px at 50% -10%, #2a0d0d 0%, var(--bg) 60%);
+  color: var(--text);
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+  -webkit-font-smoothing: antialiased;
+}
+.card {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 24px 22px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.5);
+  overflow: hidden;
+}
+.card__glow {
+  position: absolute; top: -90px; right: -70px;
+  width: 220px; height: 220px; border-radius: 50%;
+  background: var(--accent); filter: blur(70px); opacity: .35;
+}
+.card__glow::after {
+  content: ""; position: absolute; bottom: -120px; left: -160px;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: var(--accent-2); filter: blur(70px); opacity: .3;
+}
+.card__head { display: flex; align-items: center; justify-content: space-between; position: relative; z-index: 1; }
+.logo { display: flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 1.12rem; }
+.logo__mark { color: var(--accent); }
+.logo__accent { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.badge {
+  font-size: .66rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--accent-2); border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line));
+  padding: 4px 10px; border-radius: 999px;
+}
+.card__hero { display: flex; gap: 16px; align-items: center; margin: 22px 0 20px; position: relative; z-index: 1; }
+.avatar {
+  flex: 0 0 60px; width: 60px; height: 60px; border-radius: 16px;
+  background: var(--grad); color: #fff; font-family: 'Space Grotesk', sans-serif;
+  font-weight: 700; font-size: 1.4rem; display: grid; place-items: center;
+  box-shadow: 0 10px 26px rgba(255,59,59,.35);
+}
+.who { min-width: 0; }
+.brand { font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; line-height: 1.05; letter-spacing: -.02em; }
+.tag { color: var(--accent-2); font-weight: 600; font-size: .82rem; margin-top: 4px; }
+.pitch { color: var(--muted); font-size: .86rem; margin-top: 8px; line-height: 1.45; }
+.contacts { list-style: none; display: grid; gap: 10px; position: relative; z-index: 1; }
+.contacts li { display: flex; align-items: center; gap: 12px; background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 11px 13px; transition: border-color .2s, transform .2s; }
+.contacts li:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); transform: translateY(-2px); }
+.ic { width: 34px; height: 34px; flex: 0 0 34px; display: grid; place-items: center; background: var(--bg); border-radius: 10px; font-size: 1rem; }
+.c { display: flex; flex-direction: column; min-width: 0; }
+.c__label { font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.c a { color: var(--text); text-decoration: none; font-weight: 600; font-size: .96rem; word-break: break-all; }
+.c a:hover { color: var(--accent-2); }
+.actions { display: flex; gap: 10px; margin: 18px 0 6px; position: relative; z-index: 1; }
+.btn { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-weight: 600; font-size: .9rem; padding: 12px 14px; border-radius: 999px; text-decoration: none; transition: transform .15s, box-shadow .2s; }
+.btn--primary { background: var(--grad); color: #fff; box-shadow: 0 10px 26px rgba(255,59,59,.3); }
+.btn--primary:hover { transform: translateY(-2px); }
+.btn--ghost { background: transparent; border: 1px solid var(--line); color: var(--text); }
+.btn--ghost:hover { border-color: var(--accent); }
+.card__foot { text-align: center; color: var(--muted); font-size: .72rem; margin-top: 14px; position: relative; z-index: 1; }
